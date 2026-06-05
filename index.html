@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menamakanmu Cinta - Siti Nurhaliza & Ade Govinda</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0f172a, #3b0764); /* Tema warna gelap & ungu premium */
+            color: #ffffff;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .lyric-container {
+            max-width: 800px;
+            padding: 20px;
+            margin-bottom: 40px;
+            perspective: 1000px; 
+        }
+
+        /* Ruang teks lirik di tengah skrin */
+        .lyric-text {
+            font-size: 2.3rem;
+            font-weight: bold;
+            line-height: 1.6;
+            min-height: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.4s ease, transform 0.4s ease; 
+            text-shadow: 0 4px 12px rgba(0,0,0,0.4);
+        }
+
+        /* Animasi pudar lembut berserta kesan naik dari bawah (Slide Up) */
+        .lyric-hidden {
+            opacity: 0;
+            transform: translateY(25px) scale(0.95);
+        }
+
+        /* Butang berbentuk arrow (Next) */
+        .next-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            color: #ffffff;
+            font-size: 2.2rem;
+            padding: 12px 35px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            backdrop-filter: blur(5px);
+        }
+
+        .next-btn:hover {
+            background: #ffffff;
+            color: #3b0764;
+            transform: scale(1.1);
+            box-shadow: 0 0 25px rgba(255, 255, 255, 0.5);
+        }
+
+        .next-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Kotak audio player */
+        .audio-player {
+            margin-top: 40px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 12px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="lyric-container">
+        <p class="lyric-text lyric-hidden" id="lyric-box">Tekan butang di bawah untuk mula...</p>
+    </div>
+
+    <button class="next-btn" onclick="nextLyric()">➜</button>
+
+    <div class="audio-player">
+        <audio id="mySong" controls>
+            <source src="Menamakanmu Cinta.mp3" type="audio/mpeg">
+            Browser anda tidak menyokong elemen audio.
+        </audio>
+    </div>
+
+    <script>
+        // 🌟 LIRIK PENUH RASMI: MENAMAKANMU CINTA (SITI NURHALIZA & ADE GOVINDA)
+        const lyrics = [
+            "Aku menamakanmu cinta...",
+            "Cinta di dalam hidupku ini",
+            "Satu yang ditunjuk Tuhan temani aku",
+            "Untuk hidupku, untuk duniaku...",
+            "Aku merindukanmu cinta",
+            "Rindu setengah matiku merindu",
+            "Tiap detik aku pasti memikirkanmu",
+            "Engkau alasan untuk aku hidup...",
+            "Dari berjuta bintang yang terangi di malamku",
+            "Kamulah bintang yang paling terang",
+            "Takkan ku biarkan redup...",
+            "Dari berjuta detik yang pernah kita lewati",
+            "Aku tak mau berhenti untuk terus mencintamu...",
+            "Kamu yang ada di doaku",
+            "Kamu yang selalu aku semogakan",
+            "Melekat erat ada di jantung hatiku",
+            "Engkau alasan untuk aku hidup...",
+            "Ketika aku melihatmu",
+            "Aku jatuh di paling cinta",
+            "Tuhan sungguh baik takdir-Nya...",
+            "Dari berjuta bintang yang terangi di malamku",
+            "Kamulah bintang yang paling terang",
+            "Takkan ku biarkan redup...",
+            "Dari berjuta detik yang pernah kita lewati",
+            "Aku tak mau berhenti untuk terus mencintamu...",
+            "Terus doakanmu... ❤️"
+        ];
+
+        let currentIndex = -1;
+        const lyricBox = document.getElementById("lyric-box");
+
+        window.onload = function() {
+            setTimeout(() => {
+                lyricBox.classList.remove("lyric-hidden");
+            }, 300);
+        };
+
+        function nextLyric() {
+            lyricBox.classList.add("lyric-hidden");
+
+            setTimeout(() => {
+                currentIndex++;
+
+                if (currentIndex >= lyrics.length) {
+                    currentIndex = 0; // Ulang balik dari bait pertama jika lirik habis
+                }
+
+                lyricBox.innerText = lyrics[currentIndex];
+                lyricBox.classList.remove("lyric-hidden");
+            }, 400); 
+        }
+    </script>
+
+</body>
+</html>
